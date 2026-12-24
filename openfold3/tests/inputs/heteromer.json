@@ -1,0 +1,18 @@
+{
+    "queries": {
+        "ubiquitin_gcn4_heteromer": {
+            "chains": [
+                {
+                    "molecule_type": "protein",
+                    "chain_ids": "A",
+                    "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG"
+                },
+                {
+                    "molecule_type": "protein",
+                    "chain_ids": "B",
+                    "sequence": "RMKQLEDKVEELLSKNYHLENEVARLKKLVGER"
+                }
+            ]
+        }
+    }
+}

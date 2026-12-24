@@ -1,0 +1,13 @@
+{
+    "queries": {
+        "bad_molecule_type": {
+            "chains": [
+                {
+                    "molecule_type": "carbohydrate_not_supported",
+                    "chain_ids": "A",
+                    "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG"
+                }
+            ]
+        }
+    }
+}

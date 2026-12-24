@@ -1,0 +1,4 @@
+output_writer_settings:
+  structure_format: pdb
+  write_full_confidence_scores: false
+  write_latent_outputs: true

@@ -1,0 +1,32 @@
+{
+    "queries": {
+        "ubiquitin_phenol_smiles": {
+            "chains": [
+                {
+                    "molecule_type": "protein",
+                    "chain_ids": "A",
+                    "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG"
+                },
+                {
+                    "molecule_type": "ligand",
+                    "chain_ids": "B",
+                    "smiles": "c1ccccc1O"
+                }
+            ]
+        },
+        "ubiquitin_atp_ccd": {
+            "chains": [
+                {
+                    "molecule_type": "protein",
+                    "chain_ids": "A",
+                    "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG"
+                },
+                {
+                    "molecule_type": "ligand",
+                    "chain_ids": "B",
+                    "ccd_codes": "ATP"
+                }
+            ]
+        }
+    }
+}

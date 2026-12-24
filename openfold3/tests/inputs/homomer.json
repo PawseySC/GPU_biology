@@ -1,0 +1,13 @@
+{
+    "queries": {
+        "gcn4_homodimer": {
+            "chains": [
+                {
+                    "molecule_type": "protein",
+                    "chain_ids": ["A", "B"],
+                    "sequence": "RMKQLEDKVEELLSKNYHLENEVARLKKLVGER"
+                }
+            ]
+        }
+    }
+}

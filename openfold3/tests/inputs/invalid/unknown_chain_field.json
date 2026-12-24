@@ -1,0 +1,13 @@
+{
+    "queries": {
+        "unknown_chain_field": {
+            "chains": [
+                {
+                    "molecule_type": "protein",
+                    "chain_ids": "A",
+                    "sequense": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG"
+                }
+            ]
+        }
+    }
+}

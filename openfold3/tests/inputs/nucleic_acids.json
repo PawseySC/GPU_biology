@@ -1,0 +1,22 @@
+{
+    "queries": {
+        "dickerson_dna_duplex": {
+            "chains": [
+                {
+                    "molecule_type": "dna",
+                    "chain_ids": ["A", "B"],
+                    "sequence": "CGCGAATTCGCG"
+                }
+            ]
+        },
+        "rna_hairpin": {
+            "chains": [
+                {
+                    "molecule_type": "rna",
+                    "chain_ids": "A",
+                    "sequence": "GGACUUCGGUCC"
+                }
+            ]
+        }
+    }
+}

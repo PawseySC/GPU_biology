@@ -1,0 +1,22 @@
+{
+    "queries": {
+        "pocket_unknown_ligand_chain": {
+            "chains": [
+                {
+                    "molecule_type": "protein",
+                    "chain_ids": "A",
+                    "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG"
+                },
+                {
+                    "molecule_type": "ligand",
+                    "chain_ids": "B",
+                    "ccd_codes": "ATP"
+                }
+            ],
+            "pocket_constraint": {
+                "ligand_chain_id": "Z",
+                "pocket_residues": [["A", 42], ["A", 48]]
+            }
+        }
+    }
+}
