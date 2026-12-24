@@ -1,0 +1,41 @@
+# name	tier	gpus	cpus	minutes	description
+# gpus is the number of GCDs requested (the gpu partition needs one even for the cli tier, which does not use it and also runs anywhere with `python -m bc2test run`)
+# tier: cli (no GPU needed), gpu (device and planner checks), func (modalities and campaign features), prop (design properties), scale (packing and fan-out)
+# minutes is the time limit for the case; submit_suite.sh adds a margin for the Slurm --time.
+cli_help	cli	1	2	10	every subcommand prints its help and exits 0
+cli_registry	cli	1	2	15	--list-* registries match the shipped targets, modalities, properties and settings; selfcheck rocm
+cli_refusals	cli	1	2	20	bad campaigns are refused with exit 2 and a reason, before any GPU work
+gpu_probe	gpu	1	8	10	JAX sees the MI250X GCD; GEMM and bandwidth micro-benchmarks
+gpu_planner	gpu	1	8	10	worker planner reads sysfs VRAM and its packing is monotonic in size
+binder_default	func	1	8	60	de novo binder, hPDL1: trajectory, MPNN, refold, rank, then rank/filter/campaign_output/score/archive/unarchive
+vhh	func	1	8	90	VHH nanobody on the shipped scaffold
+arp	func	1	8	90	designed ankyrin repeat protein on the shipped scaffold
+scfv	func	1	8	120	scFv on the shipped scaffold
+fab	func	1	8	120	Fab on the shipped scaffold
+peptide	func	1	8	60	linear peptide binder
+cyclic_peptide	func	1	8	60	head-to-tail cyclic peptide binder
+homo_oligomer	func	1	8	60	symmetric homo-trimer binder (copies=3)
+multidomain	func	1	8	120	multidomain binder with linker and domain checks
+large_binder	func	1	8	120	large binder (250+ residues), long step schedule
+induced_fit	func	1	8	90	induced-fit target flexibility
+fold_switch	func	1	8	90	fold-switching binder
+multitarget_ortholog	func	1	8	90	one binder for two orthologs (hPDL1 and mPDL1)
+detarget_pd1	func	1	8	90	bind PD-L1 while avoiding PD-1 (detargeting)
+target_hil2r	func	1	8	90	two-chain target (IL-2 receptor)
+target_dynorphin	func	1	8	60	FASTA intrinsically disordered target with a cropped window
+target_custom	func	1	8	60	user-supplied PDB and hotspots, plus --metadata columns
+trajectory_only	func	1	8	45	trajectory_only mode: no MPNN, no refold
+parameter_sweep	func	1	8	60	parameter_sweep mode
+determinism	func	1	8	90	same seed twice: same trajectory recipes, drift in quality metrics
+resume	func	1	8	90	resume with unchanged settings, raised budget, and missing state file
+prop_forced_targeting	prop	1	8	60	forced_targeting property
+prop_humanize	prop	1	8	60	humanize property (--humanize)
+prop_protease_stable	prop	1	8	60	protease_stable property
+prop_disulfide_staple	prop	1	8	60	disulfide_staple property
+prop_mixed_topology	prop	1	8	60	mixed_topology property
+prop_termini_accessible	prop	1	8	60	termini_accessible property
+prop_termini_together	prop	1	8	60	termini_together property
+prop_hard_target	prop	1	8	60	hard_target property
+prop_large_complex	prop	1	8	90	large_complex property
+packing_workers	scale	1	16	90	4 design workers on one GCD
+fanout_gcds	scale	8	64	120	design workers fanned out over all 8 GCDs

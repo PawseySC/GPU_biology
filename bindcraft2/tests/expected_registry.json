@@ -1,0 +1,15 @@
+{
+  "targets": ["dynorphin_a", "hIL2R", "hIL7RA", "hPD1", "hPDL1", "mPDL1"],
+  "modalities": ["ARP", "Fab", "VHH", "binder", "cyclic_peptide", "fold_switch", "homo_oligomer", "induced_fit", "large_binder", "multidomain", "peptide", "scFv"],
+  "properties": ["disulfide_staple", "forced_targeting", "hard_target", "humanize", "large_complex", "mixed_topology", "protease_stable", "termini_accessible", "termini_together"],
+  "core": ["benchmark"],
+  "settings": {
+    "minimum": 137,
+    "required": [
+      "attention_backend", "binder_lengths", "campaign_name", "campaign_seed", "copies", "crop_fasta_sequence", "design_models", "design_workers",
+      "filters", "forced_targeting", "gpu_ids", "hard_target", "induced_fit_monomer_chunk", "induced_fit_monomer_steps", "losses", "max_detarget_iptm",
+      "max_trajectories", "max_workers_per_gpu", "number_of_final_designs", "parameter_sweep", "project_folder", "resume", "sequence_candidates",
+      "subbatch_size", "targets", "trajectory_only", "validation_models", "validation_recycles", "workers_per_gpu"
+    ]
+  }
+}
