@@ -1,7 +1,9 @@
-FROM quay.io/sarahbeecroft9/rocm-mpich-base:rocm7.2.3-mpich3.4.3-ubuntu24.04
+ARG ROCM_VERSION=7.2.3
+FROM rocm/dev-ubuntu-24.04:${ROCM_VERSION}
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 ARG DEBIAN_FRONTEND=noninteractive
+ARG PYTAG=cp313
 RUN apt-get update --quiet \
     && apt-get install --no-install-recommends --yes --quiet \
         build-essential \
@@ -9,6 +11,20 @@ RUN apt-get update --quiet \
         git \
         tzdata \
         wget \
+        python3-dev \
+        python3-venv \
+        python3-pip \
+        zlib1g-dev \
+        libtbb-dev \
+        miopen-hip \
+        hipfft \
+        hipsparse \
+        hipsolver \
+        hiprand \
+        rccl \
+        hipblas \
+        hipcub \
+        libdw1t64 \
     && rm -rf /var/lib/apt/lists/* \
     && apt-get autoremove --yes \
     && apt-get clean
@@ -23,20 +39,16 @@ ENV LD_LIBRARY_PATH $LD_LIBRARY_PATH:$ROCM_PATH/lib
 
 WORKDIR /opt
 
-# Pin Miniforge installer (avoid "latest" busting cache every release).
-ARG MINIFORGE_VERSION=25.3.0-3
-RUN set -eux; \
-    curl -fsSL -o /tmp/mf.sh \
-      "https://github.com/conda-forge/miniforge/releases/download/${MINIFORGE_VERSION}/Miniforge3-${MINIFORGE_VERSION}-Linux-$(uname -m).sh"; \
-    bash /tmp/mf.sh -b -p /opt/miniforge3 -s; \
-    rm -f /tmp/mf.sh
-ENV PATH=/opt/miniforge3/bin:${PATH}
+# ---- isolated Python environment --------------------------------------------
+ENV VIRTUAL_ENV=/opt/openfold3_env
+RUN python3 -m venv ${VIRTUAL_ENV}
+ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
+RUN pip install --upgrade pip && pip install uv
 
 RUN git clone https://github.com/aqlaboratory/openfold-3.git --branch 0.4.5 /app/openfold-3 && \
     cd /app/openfold-3 && \
-    mamba install python=3.13 -y && \
-    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm7.2 && \
-    pip install openfold3 && \
+    uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm7.2 && \
+    uv pip install openfold3 && \
     mamba clean -afy
 
 WORKDIR /app/openfold-3
